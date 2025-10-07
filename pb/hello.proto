@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+option go_package = "/proto";  // protoc --go_out=. --go-grpc_out=. pb/hello.proto
+// protoc --go_out=. 生成hello.pb.go
+// protoc --go_grpc_out=. 生成hello_grpc.pb.go
+
+
+package hello;
+
+// 定义服务，对应hello.grpc.pb.go，即grpc服务文件
+service Greeter {
+    // 简单RPC,一个请求一个响应
+    rpc SayHello (HelloRequest) returns (HelloReply) {}
+
+    // 服务端流式RPC,一个请求多个响应
+    rpc SayHelloStream (HelloRequest) returns (stream HelloReply) {}
+}
+
+// 请求消息，hello.pb.go对应数据层，即数据序列化文件
+message HelloRequest {
+    string name = 1;
+}
+
+// 响应消息
+message HelloReply {
+    string message = 1;
+}
+
+
+// syntax = "proto3";
+
+// option [语言]_package = "[包路径]";  // 如 go_package, java_package
+
+// package [服务名];
+
+// service [ServiceName] {
+//     // 各种RPC方法定义
+//     rpc MethodName (RequestType) returns (ResponseType) {}
+// }
+
+// message RequestType {
+//     // 字段定义
+// }
+
+// message ResponseType {
+//     // 字段定义
+// }
